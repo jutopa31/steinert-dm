@@ -8,6 +8,7 @@ export interface SystemItem {
 export interface CheckItem {
   id: string;
   text: string;
+  shortLabel: string;
 }
 
 export interface InterrogatorioSection {
@@ -87,14 +88,14 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '①',
     title: 'Neuromuscular',
     items: [
-      { id: 'nm-1', text: '¿Debilidad en manos o pies? ¿Dificultad para abrir frascos, subir escalones, levantarse?' },
-      { id: 'nm-2', text: '¿Caídas frecuentes o tropiezos?' },
-      { id: 'nm-3', text: '¿Rigidez o dificultad para soltar objetos, especialmente con frío o estrés?' },
-      { id: 'nm-4', text: '¿Dolor muscular? ¿Dónde? ¿Relación con el ejercicio?' },
-      { id: 'nm-5', text: '¿Ptosis o dificultad para abrir los ojos por la mañana?' },
-      { id: 'nm-6', text: '¿Dificultad para hablar (disartria) o voz nasal?' },
-      { id: 'nm-7', text: '¿Dificultad para tragar sólidos o líquidos? ¿Atragantamientos?' },
-      { id: 'nm-8', text: '¿Progresión lenta y gradual de los síntomas?' },
+      { id: 'nm-1', shortLabel: 'Debilidad en manos/pies', text: '¿Debilidad en manos o pies? ¿Dificultad para abrir frascos, subir escalones, levantarse?' },
+      { id: 'nm-2', shortLabel: 'Caídas frecuentes', text: '¿Caídas frecuentes o tropiezos?' },
+      { id: 'nm-3', shortLabel: 'Miotonía de agarre (rigidez para soltar)', text: '¿Rigidez o dificultad para soltar objetos, especialmente con frío o estrés?' },
+      { id: 'nm-4', shortLabel: 'Dolor muscular', text: '¿Dolor muscular? ¿Dónde? ¿Relación con el ejercicio?' },
+      { id: 'nm-5', shortLabel: 'Ptosis / dificultad para abrir los ojos', text: '¿Ptosis o dificultad para abrir los ojos por la mañana?' },
+      { id: 'nm-6', shortLabel: 'Disartria / voz nasal', text: '¿Dificultad para hablar (disartria) o voz nasal?' },
+      { id: 'nm-7', shortLabel: 'Disfagia', text: '¿Dificultad para tragar sólidos o líquidos? ¿Atragantamientos?' },
+      { id: 'nm-8', shortLabel: 'Progresión gradual de síntomas', text: '¿Progresión lenta y gradual de los síntomas?' },
     ],
   },
   {
@@ -102,13 +103,13 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '②',
     title: 'Cardíaco',
     items: [
-      { id: 'ca-1', text: '¿Palpitaciones, sensación de latido irregular?' },
-      { id: 'ca-2', text: '¿Síncopes o presíncopes? ¿En reposo o con ejercicio?' },
-      { id: 'ca-3', text: '¿Disnea de esfuerzo o en reposo?' },
-      { id: 'ca-4', text: '¿ECG previo realizado? ¿Resultado conocido?' },
-      { id: 'ca-5', text: '¿Holter previo? ¿Resultado?' },
-      { id: 'ca-6', text: '¿Marcapasos o cardiodesfibrilador implantado?' },
-      { id: 'ca-7', text: '¿Familiar con muerte súbita o dispositivo cardíaco?' },
+      { id: 'ca-1', shortLabel: 'Palpitaciones', text: '¿Palpitaciones, sensación de latido irregular?' },
+      { id: 'ca-2', shortLabel: 'Síncopes o presíncopes', text: '¿Síncopes o presíncopes? ¿En reposo o con ejercicio?' },
+      { id: 'ca-3', shortLabel: 'Disnea', text: '¿Disnea de esfuerzo o en reposo?' },
+      { id: 'ca-4', shortLabel: 'ECG previo realizado', text: '¿ECG previo realizado? ¿Resultado conocido?' },
+      { id: 'ca-5', shortLabel: 'Holter previo realizado', text: '¿Holter previo? ¿Resultado?' },
+      { id: 'ca-6', shortLabel: 'Dispositivo cardíaco implantado (MP/CDI)', text: '¿Marcapasos o cardiodesfibrilador implantado?' },
+      { id: 'ca-7', shortLabel: 'Antecedente familiar de muerte súbita o dispositivo cardíaco', text: '¿Familiar con muerte súbita o dispositivo cardíaco?' },
     ],
   },
   {
@@ -116,11 +117,11 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '③',
     title: 'Respiratorio / Sueño',
     items: [
-      { id: 're-1', text: '¿Disnea con esfuerzos habituales u ortopnea?' },
-      { id: 're-2', text: '¿Somnolencia diurna excesiva? ¿Interfiere con trabajo o conducción?' },
-      { id: 're-3', text: '¿Ronquidos intensos, apneas referidas por acompañante, despertares nocturnos?' },
-      { id: 're-4', text: '¿Infecciones respiratorias frecuentes o neumonías previas?' },
-      { id: 're-5', text: '¿Usa CPAP o BiPAP? ¿Desde cuándo?' },
+      { id: 're-1', shortLabel: 'Disnea de esfuerzo / ortopnea', text: '¿Disnea con esfuerzos habituales u ortopnea?' },
+      { id: 're-2', shortLabel: 'Hipersomnia diurna excesiva', text: '¿Somnolencia diurna excesiva? ¿Interfiere con trabajo o conducción?' },
+      { id: 're-3', shortLabel: 'Ronquidos / apneas / despertares nocturnos', text: '¿Ronquidos intensos, apneas referidas por acompañante, despertares nocturnos?' },
+      { id: 're-4', shortLabel: 'Infecciones respiratorias recurrentes', text: '¿Infecciones respiratorias frecuentes o neumonías previas?' },
+      { id: 're-5', shortLabel: 'Usuario de CPAP/BiPAP', text: '¿Usa CPAP o BiPAP? ¿Desde cuándo?' },
     ],
   },
   {
@@ -128,9 +129,9 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '④',
     title: 'Ocular',
     items: [
-      { id: 'oc-1', text: '¿Diagnóstico de cataratas? ¿Cirugía realizada?' },
-      { id: 'oc-2', text: '¿Visión borrosa progresiva?' },
-      { id: 'oc-3', text: '¿Última evaluación oftalmológica? ¿Con lámpara de hendidura?' },
+      { id: 'oc-1', shortLabel: 'Cataratas diagnosticadas', text: '¿Diagnóstico de cataratas? ¿Cirugía realizada?' },
+      { id: 'oc-2', shortLabel: 'Visión borrosa progresiva', text: '¿Visión borrosa progresiva?' },
+      { id: 'oc-3', shortLabel: 'Sin evaluación oftalmológica reciente con lámpara de hendidura', text: '¿Última evaluación oftalmológica? ¿Con lámpara de hendidura?' },
     ],
   },
   {
@@ -138,11 +139,11 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '⑤',
     title: 'Gastrointestinal',
     items: [
-      { id: 'gi-1', text: '¿Dificultad para tragar o sensación de comida atascada?' },
-      { id: 'gi-2', text: '¿Constipación crónica, diarrea o alternancia?' },
-      { id: 'gi-3', text: '¿Dolor abdominal cólico recurrente?' },
-      { id: 'gi-4', text: '¿Náuseas, saciedad precoz, pesadez gástrica?' },
-      { id: 'gi-5', text: '¿Pérdida de peso no intencional?' },
+      { id: 'gi-1', shortLabel: 'Disfagia / sensación de comida atascada', text: '¿Dificultad para tragar o sensación de comida atascada?' },
+      { id: 'gi-2', shortLabel: 'Trastorno del tránsito intestinal (constipación / diarrea)', text: '¿Constipación crónica, diarrea o alternancia?' },
+      { id: 'gi-3', shortLabel: 'Dolor abdominal cólico recurrente', text: '¿Dolor abdominal cólico recurrente?' },
+      { id: 'gi-4', shortLabel: 'Síntomas de gastroparesia (náuseas / saciedad precoz)', text: '¿Náuseas, saciedad precoz, pesadez gástrica?' },
+      { id: 'gi-5', shortLabel: 'Pérdida de peso no intencional', text: '¿Pérdida de peso no intencional?' },
     ],
   },
   {
@@ -150,11 +151,11 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '⑥',
     title: 'Endócrino / Metabólico',
     items: [
-      { id: 'en-1', text: '¿Diagnóstico de diabetes o glucemias elevadas en laboratorio?' },
-      { id: 'en-2', text: '¿Hipotiroidismo conocido? ¿Está en tratamiento?' },
-      { id: 'en-3', text: 'Hombre: ¿disfunción eréctil o infertilidad?' },
-      { id: 'en-4', text: 'Mujer: ¿embarazos con polihidramnios, partos prolongados o abortos recurrentes?' },
-      { id: 'en-5', text: '¿Deseo reproductivo futuro? (orientar a asesoramiento genético)' },
+      { id: 'en-1', shortLabel: 'Diabetes o glucemias alteradas en laboratorio', text: '¿Diagnóstico de diabetes o glucemias elevadas en laboratorio?' },
+      { id: 'en-2', shortLabel: 'Hipotiroidismo conocido en tratamiento', text: '¿Hipotiroidismo conocido? ¿Está en tratamiento?' },
+      { id: 'en-3', shortLabel: 'Disfunción eréctil / infertilidad masculina', text: 'Hombre: ¿disfunción eréctil o infertilidad?' },
+      { id: 'en-4', shortLabel: 'Gestaciones complicadas (polihidramnios / partos prolongados)', text: 'Mujer: ¿embarazos con polihidramnios, partos prolongados o abortos recurrentes?' },
+      { id: 'en-5', shortLabel: 'Deseo reproductivo (requiere asesoramiento genético)', text: '¿Deseo reproductivo futuro? (orientar a asesoramiento genético)' },
     ],
   },
   {
@@ -162,11 +163,11 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '⑦',
     title: 'Cognitivo / Conductual',
     items: [
-      { id: 'co-1', text: '¿Dificultades de concentración o memoria referidas por el paciente o familia?' },
-      { id: 'co-2', text: '¿Antecedente de problemas de aprendizaje o educación especial en infancia?' },
-      { id: 'co-3', text: '¿Apatía, pérdida de iniciativa, retraimiento social?' },
-      { id: 'co-4', text: '¿Ansiedad o trastornos del ánimo diagnosticados?' },
-      { id: 'co-5', text: '¿La somnolencia diurna afecta actividades cotidianas?' },
+      { id: 'co-1', shortLabel: 'Alteraciones de concentración o memoria', text: '¿Dificultades de concentración o memoria referidas por el paciente o familia?' },
+      { id: 'co-2', shortLabel: 'Antecedente de dificultades de aprendizaje', text: '¿Antecedente de problemas de aprendizaje o educación especial en infancia?' },
+      { id: 'co-3', shortLabel: 'Apatía / retraimiento social', text: '¿Apatía, pérdida de iniciativa, retraimiento social?' },
+      { id: 'co-4', shortLabel: 'Ansiedad / trastorno del ánimo diagnosticado', text: '¿Ansiedad o trastornos del ánimo diagnosticados?' },
+      { id: 'co-5', shortLabel: 'Hipersomnia que afecta actividades cotidianas', text: '¿La somnolencia diurna afecta actividades cotidianas?' },
     ],
   },
   {
@@ -174,26 +175,26 @@ export const INTERROGATORIO_SECTIONS: InterrogatorioSection[] = [
     number: '⑧',
     title: 'Historia familiar',
     items: [
-      { id: 'fa-1', text: '¿Padre o madre afectados? ¿Cuál de los dos?' },
-      { id: 'fa-2', text: '¿Síntomas del paciente más precoces o graves que los del progenitor afectado? (anticipación)' },
-      { id: 'fa-3', text: '¿Hijos con síntomas? ¿Más severos que el paciente?' },
-      { id: 'fa-4', text: '¿Familiar con muerte súbita, marcapasos o cardiodesfibrilador?' },
-      { id: 'fa-5', text: '¿Test genético realizado en algún familiar?' },
+      { id: 'fa-1', shortLabel: 'Familiar de 1er grado afectado', text: '¿Padre o madre afectados? ¿Cuál de los dos?' },
+      { id: 'fa-2', shortLabel: 'Síntomas más precoces que el progenitor (anticipación)', text: '¿Síntomas del paciente más precoces o graves que los del progenitor afectado? (anticipación)' },
+      { id: 'fa-3', shortLabel: 'Hijos con síntomas (posiblemente más severos)', text: '¿Hijos con síntomas? ¿Más severos que el paciente?' },
+      { id: 'fa-4', shortLabel: 'Familiar con muerte súbita o dispositivo cardíaco', text: '¿Familiar con muerte súbita, marcapasos o cardiodesfibrilador?' },
+      { id: 'fa-5', shortLabel: 'Test genético realizado en familiar', text: '¿Test genético realizado en algún familiar?' },
     ],
   },
 ];
 
 export const EXAMEN_FISICO_ITEMS: CheckItem[] = [
-  { id: 'ex-1', text: 'Facies miopática: cara alargada, ptosis, atrofia temporal y maseteros' },
-  { id: 'ex-2', text: 'Miotonía de agarre: pedir que apriete y suelte la mano → retraso en relajación' },
-  { id: 'ex-3', text: 'Miotonía de percusión en eminencia tenar → abducción lenta del pulgar' },
-  { id: 'ex-4', text: 'Miotonía de percusión en extensor digitorum → extensión lenta del 3er dedo' },
-  { id: 'ex-5', text: 'Atrofia de esternocleidomastoideos' },
-  { id: 'ex-6', text: 'Debilidad de flexores del cuello (DM1: universal)' },
-  { id: 'ex-7', text: 'Debilidad de dorsiflexión de tobillo / pie caído (DM1)' },
-  { id: 'ex-8', text: 'Dificultad para levantarse de silla sin apoyar brazos (DM2)' },
-  { id: 'ex-9', text: 'Alopecia frontal prematura' },
-  { id: 'ex-10', text: 'Auscultación cardíaca: bradiarritmia, extrasístoles' },
+  { id: 'ex-1', shortLabel: 'Facies miopática', text: 'Facies miopática: cara alargada, ptosis, atrofia temporal y maseteros' },
+  { id: 'ex-2', shortLabel: 'Miotonía de agarre positiva', text: 'Miotonía de agarre: pedir que apriete y suelte la mano → retraso en relajación' },
+  { id: 'ex-3', shortLabel: 'Miotonía de percusión en eminencia tenar', text: 'Miotonía de percusión en eminencia tenar → abducción lenta del pulgar' },
+  { id: 'ex-4', shortLabel: 'Miotonía de percusión en extensor digitorum', text: 'Miotonía de percusión en extensor digitorum → extensión lenta del 3er dedo' },
+  { id: 'ex-5', shortLabel: 'Atrofia de esternocleidomastoideos', text: 'Atrofia de esternocleidomastoideos' },
+  { id: 'ex-6', shortLabel: 'Debilidad de flexores del cuello', text: 'Debilidad de flexores del cuello (DM1: universal)' },
+  { id: 'ex-7', shortLabel: 'Debilidad de dorsiflexión / pie caído', text: 'Debilidad de dorsiflexión de tobillo / pie caído (DM1)' },
+  { id: 'ex-8', shortLabel: 'Dificultad para levantarse sin apoyo de brazos (signo proximal)', text: 'Dificultad para levantarse de silla sin apoyar brazos (DM2)' },
+  { id: 'ex-9', shortLabel: 'Alopecia frontal prematura', text: 'Alopecia frontal prematura' },
+  { id: 'ex-10', shortLabel: 'Arritmia a la auscultación (bradiarritmia / extrasístoles)', text: 'Auscultación cardíaca: bradiarritmia, extrasístoles' },
 ];
 
 export const STUDY_GROUPS: StudyGroup[] = [
