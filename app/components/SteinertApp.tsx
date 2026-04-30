@@ -30,6 +30,7 @@ export default function SteinertApp() {
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [studyData, setStudyData] = useState<StudyData>({});
   const [dismissedAlerts, setDismissedAlerts] = useState<Set<number>>(() => new Set());
+  const [alertsOpen, setAlertsOpen] = useState(false);
 
   const toggle = useCallback((id: string) => {
     setChecked(prev => {
@@ -169,36 +170,49 @@ export default function SteinertApp() {
         )}
       </main>
 
-      {/* Alert panel */}
+      {/* Alert panel — collapsible strip */}
       {activeAlerts.length > 0 && (
         <div className="alert-panel">
-          <div className="max-w-6xl mx-auto px-4 md:px-6 py-2">
-            <div className="flex items-start gap-2 flex-wrap">
+          {/* Expanded alerts list */}
+          {alertsOpen && (
+            <div className="max-w-6xl mx-auto px-4 md:px-6 pt-3 pb-2 space-y-1.5">
+              {activeAlerts.map(alert => (
+                <div
+                  key={alert.id}
+                  className="flex items-start justify-between gap-3 text-xs text-slate px-3 py-2 rounded-lg border border-amber/20"
+                  style={{ background: 'rgba(245,165,35,0.07)' }}
+                >
+                  <span className="leading-snug">{alert.text}</span>
+                  <button
+                    onClick={() => dismissAlert(alert.id)}
+                    className="text-ghost hover:text-slate transition-colors text-base leading-none shrink-0 mt-0.5"
+                    aria-label="Cerrar alerta"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Toggle bar — always visible */}
+          <div className="border-t border-rim/60">
+            <button
+              onClick={() => setAlertsOpen(o => !o)}
+              className="w-full flex items-center gap-2.5 px-4 md:px-8 py-2.5 hover:bg-amber/5 transition-colors"
+            >
+              <span className="text-amber text-sm leading-none">⚠</span>
               <span
-                className="text-xs font-mono text-amber shrink-0 pt-0.5 uppercase"
+                className="text-xs font-mono text-amber uppercase"
                 style={{ letterSpacing: '0.1em' }}
               >
-                ⚠ ALERTAS
+                {activeAlerts.length} {activeAlerts.length === 1 ? 'alerta clínica' : 'alertas clínicas'}
               </span>
-              <div className="flex flex-wrap gap-1.5 flex-1">
-                {activeAlerts.map(alert => (
-                  <div
-                    key={alert.id}
-                    className="flex items-center gap-1.5 text-xs text-slate px-2.5 py-1 rounded border border-amber/20"
-                    style={{ background: 'rgba(245,165,35,0.07)' }}
-                  >
-                    <span>{alert.text}</span>
-                    <button
-                      onClick={() => dismissAlert(alert.id)}
-                      className="text-ghost hover:text-slate transition-colors ml-1 text-base leading-none"
-                      aria-label="Cerrar alerta"
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <span className="ml-auto text-ghost text-xs transition-transform"
+                style={{ transform: alertsOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+                ▲
+              </span>
+            </button>
           </div>
         </div>
       )}
